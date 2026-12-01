@@ -73,3 +73,19 @@ models:
     data_tests:
     - between:
         arguments: {min_value: -7, max_value: 14}
+- name: sale_lift
+  description: How much each sale added, net of what happened to games not on sale on the same dates
+    (difference-in-differences). One row per sale with at least 5 full days before and 3 discounted full days.
+  data_tests:
+  - unique_combination:
+      arguments:
+        columns: [appid, sale_start]
+  columns:
+  - name: sale_lift_pct
+    description: lift_pct - control_change_pct, in percentage points. The number to read.
+    data_tests: [not_null]
+  - name: control_games
+    description: How many games the comparison rests on. Few controls make sale_lift_pct less reliable.
+    data_tests:
+    - between:
+        arguments: {min_value: 5, max_value: 200}
